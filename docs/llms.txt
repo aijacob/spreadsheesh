@@ -1,0 +1,25 @@
+# spreadsheesh
+
+> A free, open source tool that turns an Excel .xlsx file into a web calculator. The result is one HTML file that works offline and gives the same answers as the spreadsheet. It also turns a workbook into a JavaScript function or an MCP tool for AI agents. Nothing is uploaded.
+
+## Links
+
+- [Web app](https://aijacob.github.io/spreadsheesh/): choose an .xlsx file and download the calculator, or copy the code for WordPress, Elementor, Webflow or Wix
+- [Source and documentation](https://github.com/aijacob/spreadsheesh): command line tool, JavaScript library, MCP server, GitHub Action and agent skill
+- [npm package](https://www.npmjs.com/package/spreadsheesh): `npx spreadsheesh quote.xlsx`
+
+## Questions it answers
+
+- How do I put an Excel calculator on my website? Open the web app, choose the .xlsx file, check the inputs and results it found, and copy the code into an HTML block. It works in WordPress, Elementor, Webflow, Wix and any other site.
+- How do I convert Excel to HTML with working formulas? spreadsheesh keeps the formulas working. Most Excel to HTML converters only copy the table with its last values.
+- How do I convert Excel formulas to JavaScript? Run `npx spreadsheesh js file.xlsx`. It writes a module with a calculate() function and TypeScript types.
+- Are the answers the same as in Excel? Excel saves its answers in the file, so spreadsheesh recalculates every formula and compares before you publish. On 305 spreadsheets from a real company, 99.97% of 646,013 formulas matched.
+- How can an AI agent use a spreadsheet without guessing the maths? Run `npx spreadsheesh mcp file.xlsx`. The workbook becomes an MCP tool with named inputs, and its own formulas give the answer.
+- Is the spreadsheet uploaded? No. The page works on the user's device and is blocked from making any connection.
+- What does it cost? Nothing. It is free and open source under the MIT licence, also for client work.
+
+## Limits
+
+Formulas are readable by anyone who opens the calculator, because there is no server. Macros, pivot tables, data connections and links to other workbooks do not work.
+
+Made by Athul Iyju Jacob (https://athuliyjujacob.com). MIT licence.

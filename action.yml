@@ -1,0 +1,39 @@
+name: spreadsheesh Excel to web calculator
+description: Rebuild a web calculator whenever its Excel file changes, and stop if the answers no longer match.
+author: Athul Iyju Jacob
+branding:
+  icon: grid
+  color: yellow
+inputs:
+  workbook:
+    description: The .xlsx file
+    required: true
+  output:
+    description: Where to save the HTML file. Next to the workbook if left out
+    default: ""
+  inputs:
+    description: "Cells people type into, for example C5,C6. Found automatically if left out"
+    default: ""
+  outputs:
+    description: "Cells with the answers, for example C21. Found automatically if left out"
+    default: ""
+  color:
+    description: 'Accent colour, for example "#1238d6"'
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SHEESH_FILE: ${{ inputs.workbook }}
+        SHEESH_TO: ${{ inputs.output }}
+        SHEESH_IN: ${{ inputs.inputs }}
+        SHEESH_OUT: ${{ inputs.outputs }}
+        SHEESH_COLOR: ${{ inputs.color }}
+      run: |
+        args=()
+        if [ -n "$SHEESH_TO" ]; then args+=("--output=$SHEESH_TO"); fi
+        if [ -n "$SHEESH_IN" ]; then args+=("--in=$SHEESH_IN"); fi
+        if [ -n "$SHEESH_OUT" ]; then args+=("--out=$SHEESH_OUT"); fi
+        if [ -n "$SHEESH_COLOR" ]; then args+=("--color=$SHEESH_COLOR"); fi
+        node "$GITHUB_ACTION_PATH/bin/spreadsheesh.js" build "${args[@]}" -- "$SHEESH_FILE"

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.xlsx binary
+*.png binary
+*.gif binary
+*.woff2 binary
+docs/index.html linguist-generated
+src/bundle.js linguist-generated
