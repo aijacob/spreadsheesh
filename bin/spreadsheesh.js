@@ -47,6 +47,7 @@ class Usage extends Error {}
 const COMMANDS = ['build', 'fields', 'check', 'solve', 'js', 'mcp', 'functions'];
 const some = (a, n = 4) => (a.length > n ? [...a.slice(0, n), `${a.length - n} more`] : a).join(', ');
 
+const readBook = (file) => { try { return readFileSync(file); } catch (e) { throw new Usage(`${clean(file, 300)} could not be read (${e.code}).${['EBUSY', 'EPERM', 'EACCES'].includes(e.code) ? ' If it is open in Excel, close it and try again.' : ''}`); } };
 const main = () => {
   let args;
   try { args = parseArgs({ allowPositionals: true, options: { in: { type: 'string' }, out: { type: 'string' }, main: { type: 'string' }, output: { type: 'string', short: 'o' }, title: { type: 'string' }, color: { type: 'string' }, theme: { type: 'string' }, 'no-chart': { type: 'boolean' }, 'no-credit': { type: 'boolean' }, embed: { type: 'boolean' }, set: { type: 'string', multiple: true }, get: { type: 'string', multiple: true }, goal: { type: 'string' }, by: { type: 'string' }, json: { type: 'boolean' }, force: { type: 'boolean' }, anyway: { type: 'boolean' }, help: { type: 'boolean', short: 'h' }, version: { type: 'boolean', short: 'v' } } }); } catch (e) { throw new Usage(e.message); }
@@ -65,7 +66,7 @@ const main = () => {
     if (!st) throw new Usage(`There is no file called ${clean(file, 200)}.`);
     if (!st.isFile()) throw new Usage(`${clean(file, 200)} is not a file.`);
     if (st.size > 100e6) throw new Usage(`${clean(file, 200)} is larger than 100 MB.`);
-    return open(readFileSync(file), { inputs: cells(o.in), outputs: cells(o.out), main: o.main, title: o.title && clean(o.title, 90) });
+    return open(readBook(file), { inputs: cells(o.in), outputs: cells(o.out), main: o.main, title: o.title && clean(o.title, 90) });
   };
   const pretty = (file) => clean(basename(file).replace(/\.xls[xm]$/i, '').replace(/[-_]+/g, ' '), 90);
 
