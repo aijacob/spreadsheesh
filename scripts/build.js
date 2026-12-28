@@ -27,6 +27,12 @@ if (existsSync(new URL('web/index.html', root))) {
   let html = text('web/index.html');
   html = fill(html, 'CSP', `<meta http-equiv="Content-Security-Policy" content="${csp}">`);
   html = fill(html, 'ICON', `data:image/svg+xml,${encodeURIComponent(text('assets/mark.svg').trim())}`);
+  // The same questions as on the page, in the form search engines and AI assistants read.
+  const plain = (q) => q.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').trim(), page = 'https://aijacob.github.io/spreadsheesh/', { version, description } = JSON.parse(text('package.json'));
+  const faq = [...html.matchAll(/<summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)].map(([, q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } }));
+  const author = { '@type': 'Person', name: 'Athul Iyju Jacob', url: 'https://athuliyjujacob.com' };
+  const about = { '@type': 'WebApplication', name: 'spreadsheesh', alternateName: 'Excel to web calculator converter', url: page, image: `${page}social.png`, description, softwareVersion: version, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', browserRequirements: 'Requires JavaScript', isAccessibleForFree: true, license: 'https://opensource.org/license/mit', offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, author, sameAs: ['https://github.com/aijacob/spreadsheesh'], featureList: ['Convert Excel to a web calculator', 'Keep Excel formulas working in HTML', 'Compare every formula with the answers saved in the file', 'Embed in WordPress, Elementor, Webflow and Wix', 'Export Excel formulas as a JavaScript function', 'MCP server for AI agents'] };
+  html = fill(html, 'DATA', `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [about, { '@type': 'FAQPage', url: page, mainEntity: faq }] }).replace(/</g, '\\u003c')}</script>`);
   html = fill(html, 'STYLE', `<style>${css}</style>`);
   html = fill(html, 'SCRIPT', `<script>${app}</script>`);
   writeFileSync(new URL('docs/index.html', root), html);

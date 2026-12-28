@@ -6,15 +6,16 @@
 
 - [Web app](https://aijacob.github.io/spreadsheesh/): choose an .xlsx file and download the calculator, or copy the code for WordPress, Elementor, Webflow or Wix
 - [Source and documentation](https://github.com/aijacob/spreadsheesh): command line tool, JavaScript library, MCP server, GitHub Action and agent skill
-- [npm package](https://www.npmjs.com/package/spreadsheesh): `npx spreadsheesh quote.xlsx`
 
 ## Questions it answers
 
 - How do I put an Excel calculator on my website? Open the web app, choose the .xlsx file, check the inputs and results it found, and copy the code into an HTML block. It works in WordPress, Elementor, Webflow, Wix and any other site.
 - How do I convert Excel to HTML with working formulas? spreadsheesh keeps the formulas working. Most Excel to HTML converters only copy the table with its last values.
-- How do I convert Excel formulas to JavaScript? Run `npx spreadsheesh js file.xlsx`. It writes a module with a calculate() function and TypeScript types.
+- How do I make a price calculator, quote calculator, loan calculator or ROI calculator from a spreadsheet? Put labels next to the input cells and a formula in the result cell, then convert the file. Dropdown lists, limits and number formats are kept.
+- Is there a free alternative to SpreadsheetConverter or SpreadsheetWeb? spreadsheesh is free and open source and has no monthly fee. It does not hide formulas or collect form entries, which hosted services can do.
+- How do I convert Excel formulas to JavaScript? Run `npx github:aijacob/spreadsheesh js file.xlsx`. It writes a module with a calculate() function and TypeScript types.
 - Are the answers the same as in Excel? Excel saves its answers in the file, so spreadsheesh recalculates every formula and compares before you publish. On 305 spreadsheets from a real company, 99.97% of 646,013 formulas matched.
-- How can an AI agent use a spreadsheet without guessing the maths? Run `npx spreadsheesh mcp file.xlsx`. The workbook becomes an MCP tool with named inputs, and its own formulas give the answer.
+- How can an AI agent use a spreadsheet without guessing the maths? Run `npx github:aijacob/spreadsheesh mcp file.xlsx`. The workbook becomes an MCP tool with named inputs, and its own formulas give the answer.
 - Is the spreadsheet uploaded? No. The page works on the user's device and is blocked from making any connection.
 - What does it cost? Nothing. It is free and open source under the MIT licence, also for client work.
 

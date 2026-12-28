@@ -1,45 +1,62 @@
 <p align="center">
-  <a href="https://aijacob.github.io/spreadsheesh/"><img src="assets/logo.svg" width="340" alt="spreadsheesh"></a>
+  <a href="https://aijacob.github.io/spreadsheesh/"><img src="https://raw.githubusercontent.com/aijacob/spreadsheesh/main/assets/banner.png" alt="spreadsheesh: four coloured cells in an Excel sheet become the fields of a home loan calculator on a web page" width="100%"></a>
 </p>
 
 <h1 align="center">Turn an Excel spreadsheet into a web calculator</h1>
 
-<p align="center"><b>Drop in an .xlsx file. Get a calculator for your website that gives the same answers as Excel.</b></p>
+<p align="center"><b>Drop in an .xlsx file and get a calculator you can put on any website.</b><br>It uses your own formulas and gives the same answers as Excel. No code, no account, nothing uploaded.</p>
 
 <p align="center">
-  <a href="https://aijacob.github.io/spreadsheesh/"><img src="https://img.shields.io/badge/open_the_web_app-1238d6?style=for-the-badge" alt="Open the web app"></a>
+  <a href="https://aijacob.github.io/spreadsheesh/"><img src="https://img.shields.io/badge/convert_a_spreadsheet_now-1238d6?style=for-the-badge" alt="Convert a spreadsheet now"></a>
+  <a href="#command-line"><img src="https://img.shields.io/badge/use_the_command_line-14181f?style=for-the-badge" alt="Use the command line"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/aijacob/spreadsheesh/actions/workflows/ci.yml"><img src="https://github.com/aijacob/spreadsheesh/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
-  <a href="https://github.com/aijacob/spreadsheesh/releases/latest"><img src="https://img.shields.io/github/v/release/aijacob/spreadsheesh?color=14181f" alt="Latest release"></a>
-  <a href="https://www.npmjs.com/package/spreadsheesh"><img src="https://img.shields.io/npm/v/spreadsheesh?color=14181f" alt="npm version"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-14181f" alt="MIT licence"></a>
-  <a href="package.json"><img src="https://img.shields.io/badge/runtime_dependencies-0-14181f" alt="No runtime dependencies"></a>
+  <a href="https://github.com/aijacob/spreadsheesh/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-14181f" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/runtime_dependencies-0-14181f" alt="No runtime dependencies">
+  <img src="https://img.shields.io/badge/uploads-none-14181f" alt="Nothing is uploaded">
 </p>
 
 <p align="center">
-  <a href="#put-it-on-your-website">WordPress and others</a> &nbsp;|&nbsp;
-  <a href="#command-line">Command line</a> &nbsp;|&nbsp;
-  <a href="#for-ai-agents">AI agents</a> &nbsp;|&nbsp;
+  <a href="#try-it">Try it</a> &nbsp;|&nbsp;
+  <a href="#what-people-make-with-it">Examples</a> &nbsp;|&nbsp;
+  <a href="#put-an-excel-calculator-on-your-website">WordPress and others</a> &nbsp;|&nbsp;
   <a href="#is-it-really-the-same-as-excel">Accuracy</a> &nbsp;|&nbsp;
+  <a href="#command-line">Command line</a> &nbsp;|&nbsp;
+  <a href="#mcp-server-and-agent-skill">AI agents</a> &nbsp;|&nbsp;
   <a href="#questions">Questions</a>
 </p>
 
-![A home loan spreadsheet is dropped on the page and becomes a calculator. Changing the loan length from 25 to 15 years changes the monthly payment from AED 6,501 to AED 9,027.](assets/demo.gif)
+![A home loan spreadsheet is dropped on the page and becomes a calculator. Changing the loan length from 25 to 15 years changes the monthly payment from AED 6,501 to AED 9,027.](https://raw.githubusercontent.com/aijacob/spreadsheesh/main/assets/demo.gif)
 
-**spreadsheesh is a free, open source tool that converts an Excel file into a working calculator for a website.** The result is one HTML file that works offline. There is no account, no server and no monthly fee, and your spreadsheet is never uploaded.
+**spreadsheesh is a free, open source tool that converts an Excel file into a working calculator for a website.** It reads the formulas in your workbook, finds the cells people type into and the cells with the answers, and saves everything as one HTML file that works offline.
 
-Every business has a spreadsheet that works out a price, a loan, a commission or a quote. Usually one person can use it. This makes it a page anyone can use, and nobody has to write the formulas again in JavaScript.
+- **Same answers:** it recalculates every formula and compares it with the answer saved in your file, before you publish
+- **Works anywhere:** WordPress, Elementor, Webflow, Wix or a plain HTML page, on phones and desktops
+- **Private:** the conversion happens in your browser, and your spreadsheet never leaves your device
+- **More than a page:** the same workbook can be a command, a JavaScript function or an MCP tool for AI agents
+
+## Excel to HTML usually loses the formulas
+
+Every business has a spreadsheet that works out a price, a loan or a commission, and usually one person can use it. Putting it online means losing the formulas, paying every month, or writing it all again.
+
+| Way to put an Excel calculator online | Visitors can type in their own numbers | What it takes |
+| --- | :---: | --- |
+| Save as a web page in Excel | No, only the last results are kept | Nothing |
+| [Embed the workbook from SharePoint or OneDrive for Business](https://support.microsoft.com/en-us/excel/embed-your-excel-workbook-on-your-web-page-or-blog-from-sharepoint-or-onedrive-for-business) | No, embedded workbooks cannot be edited | A public share of the whole file |
+| Write it again in JavaScript | Yes | A developer, again after each change |
+| A hosted Excel to web service | Yes | Often a monthly plan, and your file on their server |
+| **spreadsheesh** | **Yes** | **The .xlsx file you already have** |
 
 ## Try it
 
-**In your browser:** [aijacob.github.io/spreadsheesh](https://aijacob.github.io/spreadsheesh/). Choose a file, or open one of the three samples. It finds the cells people type into and the cells with the answers. Click any cell to change its choice.
+**In your browser:** open [aijacob.github.io/spreadsheesh](https://aijacob.github.io/spreadsheesh/) and choose a file, or start with one of the three samples. Click any cell to make it an input or a result, then download the calculator or copy the code for your site.
 
-**In a terminal:**
+**In a terminal**, with Node 20.12 or newer:
 
 ```bash
-npx spreadsheesh quote.xlsx
+npx github:aijacob/spreadsheesh quote.xlsx
 ```
 
 ```text
@@ -49,36 +66,45 @@ Saved quote.html  125 KB
   Left out: Internal costs
 ```
 
-## What you get
+## What people make with it
 
-![Three finished calculators: a home loan in blue, a website quote with a dark theme, and a freelance day rate in green.](assets/calculators.png)
+![Three finished calculators: a home loan in blue, a website quote with a dark theme, and a freelance day rate in green.](https://raw.githubusercontent.com/aijacob/spreadsheesh/main/assets/calculators.png)
 
-- **The same rules as your sheet.** Dropdown lists, limits, percentages, currencies, dates and number formats come from the workbook.
-- **A what-if chart.** It shows how the answer changes when one input changes. Click the line to pick a value.
-- **A link that remembers.** Visitors can share or print their own numbers.
-- **It fits.** Phones, dark mode, keyboard, screen readers, and Arabic and other right-to-left sheets.
-- **Your brand.** Choose the title, colour and theme, and switch the credit line off if you like.
-- **A list of what is in the file.** You see which cells and hidden sheets travel with the calculator before you publish it. Everything the answer does not need stays out.
+| If your spreadsheet works out | It becomes |
+| --- | --- |
+| Prices, packages and discounts | A quote calculator or price estimator for customers |
+| Loans, interest and instalments | A mortgage, car loan or EMI calculator |
+| Savings and payback time | An ROI calculator for a sales page |
+| Sales targets and rates | A commission calculator for the team |
+| Materials, hours and margins | A job cost estimator that works on a phone |
+| Marks and weights | A grade calculator for students |
 
-## Put it on your website
+Dropdown lists, limits, percentages, currencies, dates and number formats come from the workbook. Each calculator also gets:
+
+- **A what-if chart** that shows how the answer moves when one input changes. Click the line to pick a value.
+- **A link that remembers** the visitor's numbers, so they can send or print them.
+- **Your title, colour and theme**, with dark mode, keyboard and screen reader support, and right-to-left layout for Arabic sheets.
+- **A list of what is inside.** You see which cells and hidden sheets travel with it before you publish. Everything the answer does not need stays out.
+
+## Put an Excel calculator on your website
 
 1. Open the [web app](https://aijacob.github.io/spreadsheesh/) and choose your spreadsheet.
 2. Press **Copy code for WordPress, Webflow or Wix**.
-3. Paste it into a **Custom HTML** block in WordPress, an **HTML** widget in Elementor, an **Embed** in Webflow or Wix, or straight into any page.
+3. Paste it into a **Custom HTML** block in WordPress, an **HTML** widget in Elementor, an **Embed** in Webflow or Wix, or straight into any page. There is no plugin to install.
 
 The calculator sits in a frame of its own, so it cannot break your site's design and your site cannot break it. Or press **Download** and upload the HTML file like any other page.
 
 ## Command line
 
-Needs Node 20.12 or newer. There is nothing else to install.
+The Excel to HTML converter, the checker and the calculator in one command. Needs Node 20.12 or newer.
 
 ```bash
-npx spreadsheesh quote.xlsx --title "Get a price" --color "#0b7a3b" --theme auto
-npx spreadsheesh quote.xlsx --in C5,C6 --out C21      # choose the cells yourself
-npx spreadsheesh quote.xlsx --set "Pages=20" --json   # calculate here, no page
-npx spreadsheesh solve quote.xlsx --goal "Total price=21600" --by Pages
-npx spreadsheesh check quote.xlsx                     # compare every formula with the saved answers
-npx spreadsheesh js quote.xlsx                        # quote.mjs, a function for your own code
+npx github:aijacob/spreadsheesh quote.xlsx --title "Get a price" --color "#0b7a3b" --theme auto
+npx github:aijacob/spreadsheesh quote.xlsx --in C5,C6 --out C21      # choose the cells yourself
+npx github:aijacob/spreadsheesh quote.xlsx --set "Pages=20" --json   # calculate here, no page
+npx github:aijacob/spreadsheesh solve quote.xlsx --goal "Total price=21600" --by Pages
+npx github:aijacob/spreadsheesh check quote.xlsx                     # compare every formula with the saved answers
+npx github:aijacob/spreadsheesh js quote.xlsx                        # quote.mjs, a function for your own code
 ```
 
 | Option | What it does |
@@ -94,7 +120,7 @@ npx spreadsheesh js quote.xlsx                        # quote.mjs, a function fo
 It exits with 0 when all is well, 1 when `check` finds a difference or `solve` finds no answer, and 2 when something stopped it.
 
 <details>
-<summary>Use a spreadsheet as a JavaScript or TypeScript function</summary>
+<summary><b>Convert Excel formulas to a JavaScript or TypeScript function</b></summary>
 
 `spreadsheesh js quote.xlsx` writes `quote.mjs` and its types. The file has no dependencies and works in Node, Deno, Bun and browsers.
 
@@ -119,14 +145,14 @@ const html = book.html({ accent: '#0b7a3b', theme: 'auto' });
 
 </details>
 
-## For AI agents
+## MCP server and agent skill
 
-Language models guess at arithmetic. This lets them use your real spreadsheet instead. `spreadsheesh mcp` turns a workbook into a tool with named inputs, their limits and units, and the workbook's own formulas do the maths. It can also work backwards from a target.
+Language models guess at arithmetic. This gives them your real spreadsheet to calculate with. `spreadsheesh mcp` turns a workbook into a tool with named inputs, their limits and units, and the workbook's own formulas do the maths. It can also work backwards from a target.
 
 ```json
 {
   "mcpServers": {
-    "quote": { "command": "npx", "args": ["-y", "spreadsheesh", "mcp", "/path/to/quote.xlsx"] }
+    "quote": { "command": "npx", "args": ["-y", "github:aijacob/spreadsheesh", "mcp", "/path/to/quote.xlsx"] }
   }
 }
 ```
@@ -145,7 +171,7 @@ Rebuilds the calculator when the spreadsheet changes, and fails if a result no l
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: aijacob/spreadsheesh@v1.0.0
+- uses: aijacob/spreadsheesh@main
   with:
     workbook: prices/quote.xlsx
     output: public/quote.html
@@ -191,7 +217,19 @@ Open the [web app](https://aijacob.github.io/spreadsheesh/), choose the .xlsx fi
 
 ### How do I convert Excel formulas to JavaScript?
 
-Run `npx spreadsheesh js file.xlsx`. You get a JavaScript module with a `calculate()` function and TypeScript types. It calculates with the formulas from your workbook, so you do not translate them by hand.
+Run `npx github:aijacob/spreadsheesh js quote.xlsx`. You get a JavaScript module with a `calculate()` function and TypeScript types. It calculates with the formulas from your workbook, so you do not translate them by hand.
+
+### How do I convert Excel to HTML and keep the formulas working?
+
+Most Excel to HTML converters copy the table with its last values. spreadsheesh keeps the formulas, so the page calculates again whenever someone changes a number.
+
+### How do I make a price calculator from a spreadsheet?
+
+Put the choices in cells with a label next to each one, and the price in a formula cell. Dropdown lists in Excel become dropdown lists on the page, and limits set with Data Validation are kept. Then convert the file. The `website-quote.xlsx` file in [samples](samples) is an example to copy.
+
+### Which Excel functions work?
+
+450 of them. `npx github:aijacob/spreadsheesh functions` prints the list. If a result depends on one that is missing, the converter says which cell and stops.
 
 ### Does it work with Google Sheets?
 
@@ -205,7 +243,9 @@ No. The page does all the work on your device, and its own security policy block
 
 Yes. It is under the MIT licence, so you can sell what you make with it, and you can remove the credit line.
 
-### How is it different from other Excel to web tools?
+### Is there a free alternative to SpreadsheetConverter or SpreadsheetWeb?
+
+For calculators, this is one. The paid tools do more in some places:
 
 | | spreadsheesh | [SpreadsheetConverter](https://spreadsheetconverter.com/buy/pricelist) | [SpreadsheetWeb](https://spreadsheetweb.com/pricing) |
 | --- | --- | --- | --- |
