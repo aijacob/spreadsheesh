@@ -13,6 +13,7 @@
 
 <p align="center">
   <a href="https://github.com/aijacob/spreadsheesh/actions/workflows/ci.yml"><img src="https://github.com/aijacob/spreadsheesh/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
+  <a href="https://www.npmjs.com/package/spreadsheesh"><img src="https://img.shields.io/npm/v/spreadsheesh?color=14181f" alt="npm version"></a>
   <a href="https://github.com/aijacob/spreadsheesh/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-14181f" alt="MIT licence"></a>
   <img src="https://img.shields.io/badge/runtime_dependencies-0-14181f" alt="No runtime dependencies">
   <img src="https://img.shields.io/badge/uploads-none-14181f" alt="Nothing is uploaded">
@@ -56,7 +57,7 @@ Every business has a spreadsheet that works out a price, a loan or a commission,
 **In a terminal**, with Node 20.12 or newer:
 
 ```bash
-npx github:aijacob/spreadsheesh quote.xlsx
+npx spreadsheesh quote.xlsx
 ```
 
 ```text
@@ -99,12 +100,12 @@ The calculator sits in a frame of its own, so it cannot break your site's design
 The Excel to HTML converter, the checker and the calculator in one command. Needs Node 20.12 or newer.
 
 ```bash
-npx github:aijacob/spreadsheesh quote.xlsx --title "Get a price" --color "#0b7a3b" --theme auto
-npx github:aijacob/spreadsheesh quote.xlsx --in C5,C6 --out C21      # choose the cells yourself
-npx github:aijacob/spreadsheesh quote.xlsx --set "Pages=20" --json   # calculate here, no page
-npx github:aijacob/spreadsheesh solve quote.xlsx --goal "Total price=21600" --by Pages
-npx github:aijacob/spreadsheesh check quote.xlsx                     # compare every formula with the saved answers
-npx github:aijacob/spreadsheesh js quote.xlsx                        # quote.mjs, a function for your own code
+npx spreadsheesh quote.xlsx --title "Get a price" --color "#0b7a3b" --theme auto
+npx spreadsheesh quote.xlsx --in C5,C6 --out C21      # choose the cells yourself
+npx spreadsheesh quote.xlsx --set "Pages=20" --json   # calculate here, no page
+npx spreadsheesh solve quote.xlsx --goal "Total price=21600" --by Pages
+npx spreadsheesh check quote.xlsx                     # compare every formula with the saved answers
+npx spreadsheesh js quote.xlsx                        # quote.mjs, a function for your own code
 ```
 
 | Option | What it does |
@@ -152,7 +153,7 @@ Language models guess at arithmetic. This gives them your real spreadsheet to ca
 ```json
 {
   "mcpServers": {
-    "quote": { "command": "npx", "args": ["-y", "github:aijacob/spreadsheesh", "mcp", "/path/to/quote.xlsx"] }
+    "quote": { "command": "npx", "args": ["-y", "spreadsheesh", "mcp", "/path/to/quote.xlsx"] }
   }
 }
 ```
@@ -171,7 +172,7 @@ Rebuilds the calculator when the spreadsheet changes, and fails if a result no l
 
 ```yaml
 - uses: actions/checkout@v7
-- uses: aijacob/spreadsheesh@main
+- uses: aijacob/spreadsheesh@v1.0.0
   with:
     workbook: prices/quote.xlsx
     output: public/quote.html
@@ -217,7 +218,7 @@ Open the [web app](https://aijacob.github.io/spreadsheesh/), choose the .xlsx fi
 
 ### How do I convert Excel formulas to JavaScript?
 
-Run `npx github:aijacob/spreadsheesh js quote.xlsx`. You get a JavaScript module with a `calculate()` function and TypeScript types. It calculates with the formulas from your workbook, so you do not translate them by hand.
+Run `npx spreadsheesh js quote.xlsx`. You get a JavaScript module with a `calculate()` function and TypeScript types. It calculates with the formulas from your workbook, so you do not translate them by hand.
 
 ### How do I convert Excel to HTML and keep the formulas working?
 
@@ -229,7 +230,7 @@ Put the choices in cells with a label next to each one, and the price in a formu
 
 ### Which Excel functions work?
 
-450 of them. `npx github:aijacob/spreadsheesh functions` prints the list. If a result depends on one that is missing, the converter says which cell and stops.
+450 of them. `npx spreadsheesh functions` prints the list. If a result depends on one that is missing, the converter says which cell and stops.
 
 ### Does it work with Google Sheets?
 

@@ -26,4 +26,4 @@ body:
     id: where
     attributes:
       label: Web page or version
-      description: The web page and your browser, or the output of `npx github:aijacob/spreadsheesh --version`
+      description: The web page and your browser, or the output of `npx spreadsheesh --version`
