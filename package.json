@@ -5,7 +5,7 @@
   "type": "module",
   "bin": { "spreadsheesh": "bin/spreadsheesh.js" },
   "exports": { ".": "./src/index.js" },
-  "files": ["src", "bin", "skills", "README.md", "LICENSE"],
+  "files": ["src", "bin", "skills", "README.md", "LICENSE", "NOTICE"],
   "scripts": {
     "test": "node --test test/engine.test.js test/workbook.test.js test/cli.test.js test/attack.test.js",
     "build": "node scripts/build.js",
@@ -14,7 +14,7 @@
   "engines": { "node": ">=20.12" },
   "keywords": ["excel", "xlsx", "spreadsheet", "excel-to-html", "excel-to-web", "excel-to-javascript", "xlsx-to-html", "web-calculator", "calculator", "calculator-builder", "quote-calculator", "pricing-calculator", "loan-calculator", "roi-calculator", "embed", "wordpress", "elementor", "webflow", "wix", "excel-formulas", "formula-engine", "formula-parser", "google-sheets", "no-code", "offline", "zero-dependency", "cli", "mcp", "mcp-server", "ai-agents", "agent-skill", "llm-tools"],
   "author": "Athul Iyju Jacob <aijacob@oldport.ae> (https://athuliyjujacob.com)",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": { "type": "git", "url": "git+https://github.com/aijacob/spreadsheesh.git" },
   "bugs": "https://github.com/aijacob/spreadsheesh/issues",
   "homepage": "https://aijacob.github.io/spreadsheesh/",

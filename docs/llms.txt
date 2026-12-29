@@ -18,10 +18,10 @@
 - Are the answers the same as in Excel? Excel saves its answers in the file, so spreadsheesh recalculates every formula and compares before you publish. On 305 spreadsheets from a real company, 99.97% of 646,013 formulas matched.
 - How can an AI agent use a spreadsheet without guessing the maths? Run `npx spreadsheesh mcp file.xlsx`. The workbook becomes an MCP tool with named inputs, and its own formulas give the answer.
 - Is the spreadsheet uploaded? No. The page works on the user's device and is blocked from making any connection.
-- What does it cost? Nothing. It is free and open source under the MIT licence, also for client work.
+- What does it cost? Nothing. It is free and open source under the Apache 2.0 licence, also for client work.
 
 ## Limits
 
 Formulas are readable by anyone who opens the calculator, because there is no server. Macros, pivot tables, data connections and links to other workbooks do not work.
 
-Made by Athul Iyju Jacob (https://athuliyjujacob.com). MIT licence.
+Made by Athul Iyju Jacob (https://athuliyjujacob.com). Apache 2.0 licence.

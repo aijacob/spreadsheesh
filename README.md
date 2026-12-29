@@ -14,7 +14,7 @@
 <p align="center">
   <a href="https://github.com/aijacob/spreadsheesh/actions/workflows/ci.yml"><img src="https://github.com/aijacob/spreadsheesh/actions/workflows/ci.yml/badge.svg?branch=main" alt="Test status"></a>
   <a href="https://www.npmjs.com/package/spreadsheesh"><img src="https://img.shields.io/npm/v/spreadsheesh?color=14181f" alt="npm version"></a>
-  <a href="https://github.com/aijacob/spreadsheesh/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-14181f" alt="MIT licence"></a>
+  <a href="https://github.com/aijacob/spreadsheesh/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-Apache_2.0-14181f" alt="Apache 2.0 licence"></a>
   <img src="https://img.shields.io/badge/runtime_dependencies-0-14181f" alt="No runtime dependencies">
   <img src="https://img.shields.io/badge/uploads-none-14181f" alt="Nothing is uploaded">
 </p>
@@ -242,7 +242,7 @@ No. The page does all the work on your device, and its own security policy block
 
 ### Can I use it for client work?
 
-Yes. It is under the MIT licence, so you can sell what you make with it, and you can remove the credit line.
+Yes. It is under the Apache 2.0 licence, so you can sell what you make with it, and you can remove the credit line.
 
 ### Is there a free alternative to SpreadsheetConverter or SpreadsheetWeb?
 
@@ -272,4 +272,10 @@ If it saved you from rebuilding a spreadsheet by hand, a star helps other people
 
 ## Licence
 
-[MIT](LICENSE), free for personal and commercial use. Made by [Athul Iyju Jacob](https://athuliyjujacob.com). The fonts are Anybody and Hanken Grotesk, both under the SIL Open Font License. Excel is a trademark of Microsoft, which has nothing to do with this project.
+[Apache 2.0](LICENSE), free for personal and commercial use. Made by [Athul Iyju Jacob](https://athuliyjujacob.com). The fonts are Anybody and Hanken Grotesk, both under the SIL Open Font License. Excel is a trademark of Microsoft, which has nothing to do with this project.
+
+**Using spreadsheesh in your own project?** If you share it or something built on it, keep the [NOTICE](https://github.com/aijacob/spreadsheesh/blob/main/NOTICE) file with it, as the licence asks. A visible credit is optional and always welcome:
+
+```md
+[![Made with spreadsheesh](https://img.shields.io/badge/made_with-spreadsheesh-14181f)](https://github.com/aijacob/spreadsheesh)
+```
